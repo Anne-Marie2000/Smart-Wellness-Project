@@ -102,7 +102,9 @@ public class TwoFactorService {
                 throw new IllegalArgumentException("That code is not right. Please try again.");
             }
 
-            markUsed(rowId); // a code only works once
+            if (!markUsed(rowId)) {
+                throw new IllegalArgumentException("This code is no longer valid. Please sign in again.");
+            }
             return rs.getInt("user_id");
         }
     }
@@ -150,11 +152,13 @@ public class TwoFactorService {
         }
     }
 
-    private void markUsed(int rowId) throws SQLException {
+    private boolean markUsed(int rowId) throws SQLException {
         try (PreparedStatement ps = db.getConnection().prepareStatement(
-                "UPDATE two_factor_codes SET is_used = 1 WHERE id = ?")) {
+                "UPDATE two_factor_codes SET is_used = 1 WHERE id = ? AND is_used = 0"
+                        + " AND attempts < ? AND expires_at > CURRENT_TIMESTAMP")) {
             ps.setInt(1, rowId);
-            ps.executeUpdate();
+            ps.setInt(2, MAX_ATTEMPTS);
+            return ps.executeUpdate() == 1;
         }
     }
 }

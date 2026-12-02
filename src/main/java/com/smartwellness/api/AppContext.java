@@ -20,6 +20,7 @@ public class AppContext {
     private static EngagementService engagement;
     private static UsageService usage;
     private static TwoFactorService twoFactor;
+    private static ContactService contact;
 
     public static void init(Database database, AuthService authService) {
         db = database;
@@ -33,6 +34,7 @@ public class AppContext {
         engagement = new EngagementService(database);
         usage = new UsageService(database);
         twoFactor = new TwoFactorService(database);
+        contact = new ContactService(database);
     }
 
     public static Database db() { return db; }
@@ -46,4 +48,5 @@ public class AppContext {
     public static EngagementService engagement() { return engagement; }
     public static UsageService usage() { return usage; }
     public static TwoFactorService twoFactor() { return twoFactor; }
+    public static ContactService contact() { return contact; }
 }

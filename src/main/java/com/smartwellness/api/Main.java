@@ -50,6 +50,9 @@ public class Main {
         context.addServlet(new ServletHolder(new AnalyticsServlet()), "/api/analytics/*");
         context.addServlet(new ServletHolder(new TwoFactorServlet()), "/api/two-factor/*");
 
+        context.addServlet(new ServletHolder(new ContactServlet()), "/api/contact");
+        context.addServlet(new ServletHolder(new ChatServlet()), "/api/chat");
+
         // ---- start ----
         int port = Integer.parseInt(env("PORT", "8080"));
         Server server = new Server(port);

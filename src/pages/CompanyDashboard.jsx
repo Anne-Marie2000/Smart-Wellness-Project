@@ -33,6 +33,7 @@ function CompanyDashboard() {
   const [productivity, setProductivity] = useState(null);
   // Sprint 3: two-factor sign-in setting for the whole company
   const [twoFactorOn, setTwoFactorOn] = useState(false);
+  const [twoFactorAvailable, setTwoFactorAvailable] = useState(false);
   const [twoFactorMessage, setTwoFactorMessage] = useState("");
 
   // Load everything once, when the page opens
@@ -67,7 +68,10 @@ function CompanyDashboard() {
 
     // is two-factor sign-in on for this company?
     apiRequest("GET", "/api/two-factor/settings")
-      .then(data => setTwoFactorOn(data.enabled))
+      .then(data => {
+        setTwoFactorOn(data.enabled);
+        setTwoFactorAvailable(data.available);
+      })
       .catch(err => setTwoFactorMessage(err.message));
 
     // the engagement report (needs at least 5 employees, like the ROI numbers)
@@ -299,9 +303,9 @@ function CompanyDashboard() {
           <p className="muted-text">
             When this is on, everyone in your company needs a 6-digit code as well as their password to sign in.
           </p>
-          <p><strong>Status: {twoFactorOn ? "On" : "Off"}</strong></p>
+          <p><strong>Status: {twoFactorAvailable ? (twoFactorOn ? "On" : "Off") : "Unavailable"}</strong></p>
           {twoFactorMessage && <p className="muted-text">{twoFactorMessage}</p>}
-          <button type="button" className="roi-download" onClick={toggleTwoFactor}>
+          <button type="button" className="roi-download" onClick={toggleTwoFactor} disabled={!twoFactorAvailable}>
             {twoFactorOn ? "Turn Off" : "Turn On"}
           </button>
         </section>
