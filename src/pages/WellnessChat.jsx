@@ -23,6 +23,7 @@ export default function WellnessChat() {
       const data = await apiRequest('POST', '/api/chat', { message: question, history });
       setMessages(previous => [...previous, { role: 'assistant', content: data.reply }]);
     } catch (err) {
+      setMessages(previous => previous.slice(0, -1));
       setError(err.message);
       setMessage(question);
     } finally {

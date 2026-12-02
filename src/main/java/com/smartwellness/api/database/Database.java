@@ -238,7 +238,19 @@ public class Database {
     // Sprint 3 additions
     // ---------------------------------------------------------------
     private void createSprint3Tables() throws SQLException {
+        addColumnIfMissing("companies", "two_factor_enabled", "TINYINT(1) NOT NULL DEFAULT 0");
         Statement statement = connection.createStatement();
+
+        statement.execute(
+            "CREATE TABLE IF NOT EXISTS contact_messages (" +
+            " id INT PRIMARY KEY AUTO_INCREMENT," +
+            " name VARCHAR(120) NOT NULL," +
+            " email VARCHAR(255) NOT NULL," +
+            " subject VARCHAR(150) NOT NULL," +
+            " message TEXT NOT NULL," +
+            " created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP" +
+            ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
+        );
 
         // One row every time someone uses the platform (for example, signs in).
         // Used by the Smart Wellness Admin's system analytics.
