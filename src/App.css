@@ -1711,3 +1711,48 @@ button.nav-btn {
   font-size: 0.875rem;
   line-height: 1.5;
 }
+
+.leader-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.leader-shortcuts a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  min-height: 5rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.leader-shortcuts a:hover {
+  background: var(--light-red);
+  border-color: var(--red);
+}
+
+.leader-shortcuts small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.leader-shortcuts a > :last-child {
+  color: var(--red);
+  font-size: 1.25rem;
+}
+
+@media (max-width: 760px) {
+  .leader-shortcuts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

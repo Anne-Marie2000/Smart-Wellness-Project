@@ -35,47 +35,22 @@ function LeaderDashboard() {
           <p>{profile ? profile.company_name : ""} · Leader dashboard</p>
         </section>
 
-        <section className="leader-top-grid">
-          <div className="dashboard-card">
-            <p className="card-label">NEXT STEPS</p>
-            <h2>Keep Your Team Engaged</h2>
+        <nav className="leader-shortcuts" aria-label="Leader shortcuts">
+            <Link to="/surveys">
+              <span><strong>Surveys</strong><small>Open your team’s wellness check-ins</small></span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link to="/wellness-events">
+              <span><strong>Events</strong><small>Browse workshops to share with your team</small></span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link to="/education-materials">
+              <span><strong>Leader resources</strong><small>Find guides for team conversations</small></span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </nav>
 
-            <div className="task-list">
-              <div className="task-item">
-                <div>
-                  <h3>Share the wellness check-in</h3>
-                  <p>Encourage your team to complete the latest survey.</p>
-                </div>
-                <button onClick={() => navigate("/surveys")}>View</button>
-              </div>
-
-              <div className="task-item">
-                <div>
-                  <h3>Promote upcoming events</h3>
-                  <p>Share this month's wellness sessions with your team.</p>
-                </div>
-                <button onClick={() => navigate("/wellness-events")}>View</button>
-              </div>
-
-              <div className="task-item">
-                <div>
-                  <h3>Review leader resources</h3>
-                  <p>Use the latest guides for team conversations.</p>
-                </div>
-                <button onClick={() => navigate("/education-materials")}>View</button>
-              </div>
-            </div>
-          </div>
-
-          <div className="dashboard-card">
-            <p className="card-label">SURVEYS</p>
-            <h2>Required Surveys</h2>
-            <p className="muted-text">Check the latest workplace wellness surveys.</p>
-            <Link to="/surveys" className="text-button">View Surveys →</Link>
-          </div>
-        </section>
-
-        <section className="dashboard-grid leader-grid">
+          <section className="dashboard-grid leader-grid">
           <div className="dashboard-card">
             <p className="card-label">UPCOMING</p>
             <h2>Webinars &amp; Events</h2>
@@ -99,31 +74,14 @@ function LeaderDashboard() {
             </div>
           </div>
 
-          <div className="dashboard-card benefits-card">
-            <p className="card-label">SUPPORT</p>
-            <h2>Benefits &amp; Services</h2>
-
-            <div className="benefits-grid">
-              <div>
-                <h3>Wellness Coaching</h3>
-                <p>Connect employees with personalized wellness support.</p>
-                <button onClick={() => navigate("/contact")}>Contact Us →</button>
-              </div>
-
-              <div>
-                <h3>Employee Resources</h3>
-                <p>Find educational resources you can share with your team.</p>
-                <button onClick={() => navigate("/education-materials")}>View Resources →</button>
-              </div>
-
-              <div>
-                <h3>Workplace Support</h3>
-                <p>See the accommodations and benefits your team can use.</p>
-                <button onClick={() => navigate("/accommodations-benefits")}>Explore →</button>
-              </div>
-            </div>
-          </div>
-        </section>
+          <section className="dashboard-card benefits-card" aria-labelledby="leader-support">
+              <h2 id="leader-support">Benefits and support</h2>
+              <ul className="resource-links">
+                <li><Link to="/contact"><span><strong>Wellness coaching</strong><small>Contact Smart Wellness about coaching for your team</small></span><span aria-hidden="true">→</span></Link></li>
+                <li><Link to="/accommodations-benefits"><span><strong>Workplace benefits</strong><small>See what support your team can access</small></span><span aria-hidden="true">→</span></Link></li>
+              </ul>
+            </section>
+          </section>
 
         <section className="dashboard-card" style={{ marginTop: "24px" }}>
           <p className="card-label">ENGAGEMENT</p>
