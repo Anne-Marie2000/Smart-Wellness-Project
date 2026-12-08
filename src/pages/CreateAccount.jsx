@@ -12,7 +12,7 @@ function CreateAccount() {
           <p className="page-title">Create Your Account</p>
 
           <h1 className="create-heading">
-            Join <span>Smart Wellness Canada</span> and access your
+            Join <span>Smart Employee Academy</span> and access your
             personalized wellness experience.
           </h1>
 

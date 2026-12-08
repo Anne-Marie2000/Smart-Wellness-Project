@@ -1219,8 +1219,120 @@ button.nav-btn {
   .mobile-menu {
     display: block;
   }
+}
+/* Shared surfaces and keyboard navigation */
+:root {
+  --red: #a63b42;
+  --surface-shadow: 0 12px 30px rgb(41 37 35 / 7%);
+}
 
-  .navbar-public .nav-links {
-    display: flex;
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+
+.navbar,
+.dashboard-nav {
+  box-shadow: 0 3px 16px rgb(41 37 35 / 5%);
+}
+
+.account-card,
+.dashboard-card,
+.stat-card,
+.sign-in-card,
+.account-created-card {
+  border-radius: 16px;
+  box-shadow: var(--surface-shadow);
+  min-width: 0;
+}
+
+.create-account-page {
+  background: radial-gradient(ellipse at 50% 0%, #fffaf4, var(--cream) 70%);
+}
+
+.create-heading {
+  font-size: clamp(2.15rem, 4vw, 3.5rem);
+  line-height: 1.08;
+  max-width: 28ch;
+  text-wrap: balance;
+}
+
+.account-card {
+  border-top: 3px solid var(--red);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.account-card a {
+  align-self: center;
+  border-radius: 8px;
+  background: var(--red);
+  color: var(--white);
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  text-decoration: none;
+}
+
+.account-card a:hover {
+  background: #842d35;
+  color: var(--white);
+}
+
+.already-account {
+  max-width: 100%;
+}
+
+.analytics-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.analytics-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics-table :is(th, td) {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.analytics-table th {
+  background: var(--cream);
+}
+
+@media (max-width: 760px) {
+  .account-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
+
+  .account-card {
+    min-height: 0;
+    gap: 1rem;
+  }
+}
+
+.navbar-public .nav-actions {
+  gap: clamp(0.5rem, 2vw, 1.25rem);
+}
+
+.nav-home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-home:hover,
+.nav-home[aria-current="page"] {
+  color: var(--red);
+  background: var(--light-red);
 }

@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { apiRequest, getRole, signOut } from "../api";
 import { dashboardFor } from "../roles";
 
@@ -32,7 +32,7 @@ function Navbar() {
           <img src="/smart-wellness-logo.png" alt="Smart Wellness Canada" />
         </Link>
 
-        {role ? (
+        {role && (
           <nav className="nav-links">
             <Link to={dashboardFor(role)}>Dashboard</Link>
             {role === "company_admin" && (
@@ -45,10 +45,6 @@ function Navbar() {
             <Link to="/education-materials">Education</Link>
             <Link to="/surveys">Surveys</Link>
             <Link to="/contact">Contact</Link>
-          </nav>
-        ) : (
-          <nav className="nav-links">
-            <Link to="/">Home</Link>
           </nav>
         )}
 
@@ -84,6 +80,7 @@ function Navbar() {
             </>
           ) : (
             <>
+              <NavLink to="/" end className="nav-home">Home</NavLink>
               <Link to="/sign-in" className="nav-btn">
                 Sign In
               </Link>

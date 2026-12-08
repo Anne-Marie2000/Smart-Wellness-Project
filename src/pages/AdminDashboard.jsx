@@ -66,30 +66,32 @@ export default function AdminDashboard() {
           {companies.length === 0 && !error && <p className="muted-text">No companies yet.</p>}
 
           {companies.length > 0 && (
+            <div className="analytics-table-scroll" role="region" aria-label="Platform usage table" tabIndex={0}>
             <table className="analytics-table">
-              <thead>
-                <tr>
-                  <th>Company</th>
-                  <th>Users</th>
-                  <th>Active (30 days)</th>
-                  <th>Sign-ins (7 days)</th>
-                  <th>Answered a survey</th>
-                  <th>Event sign-ups</th>
-                </tr>
-              </thead>
-              <tbody>
-                {companies.map(company => (
-                  <tr key={company.company_id}>
-                    <td>{company.company_name}</td>
-                    <td>{company.total_users}</td>
-                    <td>{company.active_users_30_days}</td>
-                    <td>{company.logins_7_days}</td>
-                    <td>{company.survey_respondents}</td>
-                    <td>{company.event_signups}</td>
+                <thead>
+                  <tr>
+                    <th>Company</th>
+                    <th>Users</th>
+                    <th>Active (30 days)</th>
+                    <th>Sign-ins (7 days)</th>
+                    <th>Answered a survey</th>
+                    <th>Event sign-ups</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {companies.map(company => (
+                    <tr key={company.company_id}>
+                      <td>{company.company_name}</td>
+                      <td>{company.total_users}</td>
+                      <td>{company.active_users_30_days}</td>
+                      <td>{company.logins_7_days}</td>
+                      <td>{company.survey_respondents}</td>
+                      <td>{company.event_signups}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+          </div>
           )}
         </section>
 
