@@ -60,7 +60,7 @@ public class ResourcesServlet extends ApiServlet {
             JSONObject body = JsonUtil.readBody(req);
             Integer companyId = body.has("company_id") && !body.isNull("company_id") ? body.getInt("company_id") : null;
             int id = AppContext.resources().create(JsonUtil.str(body, "title"), JsonUtil.str(body, "category"),
-                JsonUtil.str(body, "body"), JsonUtil.str(body, "audience"), companyId, auth.userId);
+                JsonUtil.str(body, "body"), JsonUtil.str(body, "audience"), companyId, auth.userId, body.optString("media_url", null), body.optString("media_type", null));
             JsonUtil.send(resp, 201, new JSONObject().put("id", id));
         } catch (Exception e) {
             fail(resp, e);
@@ -79,7 +79,8 @@ public class ResourcesServlet extends ApiServlet {
             }
             JSONObject body = JsonUtil.readBody(req);
             AppContext.resources().update(parseId(p[0]), JsonUtil.str(body, "title"), JsonUtil.str(body, "category"),
-                JsonUtil.str(body, "body"), JsonUtil.str(body, "audience"));
+                JsonUtil.str(body, "body"), JsonUtil.str(body, "audience"),
+                    body.optString("media_url", null), body.optString("media_type", null));
             JsonUtil.send(resp, 200, new JSONObject().put("message", "Resource updated"));
         } catch (Exception e) {
             fail(resp, e);
