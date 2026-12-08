@@ -8,6 +8,7 @@ import { apiRequest, saveToken, getRole } from "../api";
 // Sprint 3: if two-factor sign-in is on, there is a second step where
 // the person types the 6-digit code we sent them.
 function SignIn() {
+  const [pasteNotice, setPasteNotice] = useState('');
   const [email, setEmail] = useState("");
   const [smartId, setSmartId] = useState("");
   const [password, setPassword] = useState("");
@@ -74,6 +75,20 @@ function SignIn() {
     setPassword("");
   }
 
+  async function pasteInto(label, setter, normalize = value => value) {
+    try {
+      const value = await navigator.clipboard.readText();
+      if (!value) {
+        setPasteNotice('Your clipboard is empty. Copy the value first.');
+        return;
+      }
+      setter(normalize(value));
+      setPasteNotice('Pasted into ' + label + '.');
+    } catch {
+      setPasteNotice('This browser blocked clipboard access. Open the sign-in page directly in your browser or use its Paste menu.');
+    }
+  }
+
   return (
     <>
       <Navbar />
@@ -91,35 +106,37 @@ function SignIn() {
           {/* Step 1: email, Smart ID and password */}
           {!challengeId && (
             <form className="sign-in-card" onSubmit={handleSignIn}>
-              <label>
-                Email
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </label>
+              <div className="sign-in-field">
+                <label htmlFor="sign-in-email">Email</label>
+                <div className="sign-in-input-row">
+                  <input id="sign-in-email" type="email" autoComplete="username" value={email}
+                    onChange={e => setEmail(e.target.value)} required />
+                  <button type="button" className="sign-in-paste" aria-label="Paste Email"
+                    onClick={() => pasteInto('Email', setEmail, value => value.trim())}>Paste</button>
+                </div>
+              </div>
 
-              <label>
-                Smart ID
-                <input
-                  type="text"
-                  value={smartId}
-                  onChange={(e) => setSmartId(e.target.value)}
-                  required
-                />
-              </label>
+              <div className="sign-in-field">
+                <label htmlFor="sign-in-smartId">Smart ID</label>
+                <div className="sign-in-input-row">
+                  <input id="sign-in-smartId" type="text" autoComplete="off" value={smartId}
+                    onChange={e => setSmartId(e.target.value)} required />
+                  <button type="button" className="sign-in-paste" aria-label="Paste Smart ID"
+                    onClick={() => pasteInto('Smart ID', setSmartId, value => value.trim())}>Paste</button>
+                </div>
+              </div>
 
-              <label>
-                Password
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
-              </label>
+              <div className="sign-in-field">
+                <label htmlFor="sign-in-password">Password</label>
+                <div className="sign-in-input-row">
+                  <input id="sign-in-password" type="password" autoComplete="current-password" value={password}
+                    onChange={e => setPassword(e.target.value)} required />
+                  <button type="button" className="sign-in-paste" aria-label="Paste Password"
+                    onClick={() => pasteInto('Password', setPassword)}>Paste</button>
+                </div>
+              </div>
+
+              {pasteNotice && <p className="sign-in-paste-notice" role="status">{pasteNotice}</p>}
 
               <div className="forgot-password">
                 <Link to="/forgot-smart-id">Forgot Smart ID?</Link>

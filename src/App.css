@@ -1672,3 +1672,42 @@ button.nav-btn {
 .wallet-membership p {
   margin: 0;
 }
+
+.sign-in-field {
+  margin-bottom: 1rem;
+}
+
+.sign-in-field label {
+  margin-bottom: 0.35rem;
+}
+
+.sign-in-input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.sign-in-input-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.sign-in-paste {
+  min-height: 44px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--red);
+  font-weight: 600;
+}
+
+.sign-in-paste:hover {
+  background: var(--light-red);
+}
+
+.sign-in-paste-notice {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
