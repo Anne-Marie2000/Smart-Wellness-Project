@@ -28,7 +28,7 @@ function LeaderDashboard() {
     <div className="dashboard-page">
       <Navbar />
 
-      <main className="dashboard-container">
+      <main className="dashboard-container leader-dashboard">
         {error && <p className="form-error" role="alert">{error}</p>}
         <section className="dashboard-heading">
           <h1>Welcome back, {firstName}.</h1>

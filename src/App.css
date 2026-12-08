@@ -1739,6 +1739,16 @@ button.nav-btn {
   border-color: var(--red);
 }
 
+.leader-dashboard .dashboard-heading h1,
+.leader-dashboard .dashboard-card h2 {
+  font-weight: 400;
+}
+
+.leader-shortcuts strong,
+.leader-dashboard .resource-links strong {
+  font-weight: 500;
+}
+
 .leader-shortcuts small {
   display: block;
   margin-top: 0.25rem;
