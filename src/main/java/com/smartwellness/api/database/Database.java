@@ -33,6 +33,7 @@ public class Database {
         createTablesIfNeeded();
         createSprint2Tables();
         createSprint3Tables();
+        setUpSmartIdExpiry();
     }
 
     public Connection getConnection() {
@@ -70,7 +71,7 @@ public class Database {
             " intended_role VARCHAR(50) NOT NULL," +
             " is_redeemed TINYINT(1) NOT NULL DEFAULT 0," +
             " redeemed_by_user_id INT," +
-            " expires_at TIMESTAMP NULL," +
+            " expires_at TIMESTAMP NULL DEFAULT (CURRENT_TIMESTAMP + INTERVAL 12 MONTH)," +
             " created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP," +
             " FOREIGN KEY (company_id) REFERENCES companies(id)" +
             ")"
@@ -248,83 +249,4 @@ public class Database {
             " email VARCHAR(255) NOT NULL," +
             " subject VARCHAR(150) NOT NULL," +
             " message TEXT NOT NULL," +
-            " created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP" +
-            ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
-        );
-
-        // One row every time someone uses the platform (for example, signs in).
-        // Used by the Smart Wellness Admin's system analytics.
-        statement.execute(
-            "CREATE TABLE IF NOT EXISTS usage_log (" +
-            " id INT PRIMARY KEY AUTO_INCREMENT," +
-            " user_id INT NOT NULL," +
-            " action VARCHAR(50) NOT NULL," + // for example: login
-            " created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP," +
-            " FOREIGN KEY (user_id) REFERENCES users(id)" +
-            ")"
-        );
-
-        // Fully anonymous surveys: WHO finished a survey and WHAT they answered
-        // are saved in two separate tables that can't be matched up.
-
-        // Who has finished each survey (no answers here). Stops people answering twice.
-        // No id and no time, and rows are kept in user order, not in the order
-        // people submitted, so this table can't be lined up with survey_answers.
-        statement.execute(
-            "CREATE TABLE IF NOT EXISTS survey_completions (" +
-            " survey_id INT NOT NULL," +
-            " user_id INT NOT NULL," +
-            " PRIMARY KEY (survey_id, user_id)," +
-            " FOREIGN KEY (survey_id) REFERENCES surveys(id)," +
-            " FOREIGN KEY (user_id) REFERENCES users(id)" +
-            ")"
-        );
-
-        // What was answered (no name, no user id, no time)
-        statement.execute(
-            "CREATE TABLE IF NOT EXISTS survey_answers (" +
-            " id INT PRIMARY KEY AUTO_INCREMENT," +
-            " survey_id INT NOT NULL," +
-            " question_id INT NOT NULL," +
-            " answer TEXT NOT NULL," +
-            " FOREIGN KEY (survey_id) REFERENCES surveys(id)," +
-            " FOREIGN KEY (question_id) REFERENCES survey_questions(id)" +
-            ")"
-        );
-
-        // Two-factor sign-in: one row for each 6-digit code we send.
-        // challenge_id is a long random text the browser keeps while the person types the code.
-        // The code itself is stored hashed, like a password.
-        statement.execute(
-            "CREATE TABLE IF NOT EXISTS two_factor_codes (" +
-            " id INT PRIMARY KEY AUTO_INCREMENT," +
-            " challenge_id VARCHAR(64) UNIQUE NOT NULL," +
-            " user_id INT NOT NULL," +
-            " code_hash VARCHAR(255) NOT NULL," +
-            " expires_at TIMESTAMP NOT NULL," +
-            " attempts INT NOT NULL DEFAULT 0," +  // wrong tries so far
-            " is_used TINYINT(1) NOT NULL DEFAULT 0," +
-            " created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP," +
-            " FOREIGN KEY (user_id) REFERENCES users(id)" +
-            ")"
-        );
-
-        statement.close();
-    }
-
-    private void addColumnIfMissing(String table, String column, String definition) throws SQLException {
-        String check = "SELECT COUNT(*) FROM information_schema.COLUMNS " +
-                       "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?";
-        try (PreparedStatement ps = connection.prepareStatement(check)) {
-            ps.setString(1, table);
-            ps.setString(2, column);
-            ResultSet rs = ps.executeQuery();
-            rs.next();
-            if (rs.getInt(1) == 0) {
-                try (Statement st = connection.createStatement()) {
-                    st.execute("ALTER TABLE " + table + " ADD COLUMN " + column + " " + definition);
-                }
-            }
-        }
-    }
-}
+            " created_at TIMESTAMP NOT NULL DEFAULT
