@@ -62,10 +62,9 @@ function CreateAccount() {
             </div>
           </div>
 
-          <div className="already-account">
-            <p>Already have an account?</p>
-            <Link to="/sign-in">Sign In</Link>
-          </div>
+          <p className="already-account">
+            Already have an account? <Link to="/sign-in">Sign in</Link>
+          </p>
         </div>
       </main>
     </>

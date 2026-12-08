@@ -159,17 +159,24 @@ h1,
 }
 
 .already-account {
-  width: 320px;
-  margin: 55px auto 0;
-  padding: 18px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  margin: 24px 0 0;
   text-align: center;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
-.already-account p {
-  margin-bottom: 5px;
+.already-account a {
+  display: inline-block;
+  margin-inline-start: 0.25rem;
+  padding-block: 0.25rem;
+  color: var(--red);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.already-account a:hover {
+  color: #842d35;
 }
 
 .setup-intro,
@@ -628,8 +635,7 @@ h1,
     font-size: 32px;
   }
 
-  .sign-in-card,
-  .already-account {
+  .sign-in-card {
     width: 100%;
   }
 
@@ -1275,10 +1281,6 @@ button.nav-btn {
 .account-card a:hover {
   background: #842d35;
   color: var(--white);
-}
-
-.already-account {
-  max-width: 100%;
 }
 
 .analytics-table-scroll {
