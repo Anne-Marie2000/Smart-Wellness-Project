@@ -14,6 +14,7 @@ export default function EmployeeManagement() {
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState('');
+  const [formError, setFormError] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -67,7 +68,7 @@ export default function EmployeeManagement() {
   // Add a new employee, or save changes to an existing one
   async function saveEmployee(e) {
     e.preventDefault();
-    setError('');
+    setFormError('');
     setSaving(true);
 
     const details = {
@@ -87,7 +88,7 @@ export default function EmployeeManagement() {
       loadEmployees();
     } catch (err) {
       // the backend explains what's wrong, e.g. "An account with this email already exists"
-      setError(err.message);
+      setFormError(err.message);
     } finally {
       setSaving(false);
     }
@@ -96,7 +97,7 @@ export default function EmployeeManagement() {
   function resetForm() {
     setForm(emptyForm);
     setEditingId(null);
-    setError('');
+    setFormError('');
   }
 
   // Makes a "mailto:" link. Clicking it opens the admin's own email app
@@ -116,7 +117,10 @@ export default function EmployeeManagement() {
   function editEmployee(employee) {
     setEditingId(employee.id);
     setForm({ name: employee.full_name, email: employee.email, role: employee.role, password: '' });
-    setError('');
+    setFormError('');
+    const nameField = document.getElementById('employee-name');
+    nameField?.scrollIntoView({ block: 'center' });
+    nameField?.focus({ preventScroll: true });
   }
 
   async function deactivateEmployee(employee) {
@@ -210,6 +214,7 @@ export default function EmployeeManagement() {
         </div>
 
         <form className="employee-form" onSubmit={saveEmployee}>
+            {formError && <p className="form-error" role="alert">{formError}</p>}
           <h2>{editingId !== null ? 'Edit Employee' : 'Add Employee'}</h2>
 
           <label htmlFor="employee-name">Name</label>

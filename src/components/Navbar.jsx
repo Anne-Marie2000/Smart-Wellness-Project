@@ -73,7 +73,7 @@ function Navbar() {
           {role ? (
             <>
               {/* the signed-in person's real name */}
-              <span className="nav-user">Hi, {userName}</span>
+              {userName && <span className="nav-user">Hi, {userName}</span>}
 
               <button type="button" className="nav-btn" onClick={handleSignOut}>
                 Sign Out

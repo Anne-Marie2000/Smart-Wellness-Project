@@ -90,7 +90,7 @@ public class AuthServlet extends HttpServlet {
                 return;
             }
 
-            resp.setStatus(201);
+            resp.setStatus("/login".equals(path) ? 200 : 201);
             resp.getWriter().write(new JSONObject().put("token", token).toString());
 
         } catch (AuthService.AuthException e) {
