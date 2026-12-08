@@ -15,7 +15,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 
 public class ChatServlet extends ApiServlet {
-    private static final URI OPENAI_CHAT = URI.create("https://api.openai.com/v1/chat/completions");
+    private static final String OPENAI_CHAT = "https://api.openai.com/v1/chat/completions";
     private static final int MAX_MESSAGE_LENGTH = 1500;
     private static final int MAX_HISTORY_MESSAGES = 6;
 
@@ -27,9 +27,19 @@ public class ChatServlet extends ApiServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         if (login(req, resp, "employee", "leader", "company_admin") == null) return;
 
-        String apiKey = System.getenv("OPENAI_API_KEY");
-        String model = System.getenv("OPENAI_CHAT_MODEL");
-        if (apiKey == null || apiKey.isBlank() || model == null || model.isBlank()) {
+
+        String url = setting("AI_CHAT_URL", null);
+        String apiKey = setting("AI_API_KEY", "OPENAI_API_KEY");
+        String model = setting("AI_CHAT_MODEL", "OPENAI_CHAT_MODEL");
+
+        if (url == null) {
+            url = OPENAI_CHAT;
+            if (apiKey == null) {
+                JsonUtil.error(resp, 503, "The wellness assistant is unavailable right now.");
+                return;
+            }
+        }
+        if (model == null) {
             JsonUtil.error(resp, 503, "The wellness assistant is unavailable right now.");
             return;
         }
@@ -42,16 +52,31 @@ public class ChatServlet extends ApiServlet {
             return;
         }
 
-        HttpRequest request = HttpRequest.newBuilder(OPENAI_CHAT)
-                .timeout(Duration.ofSeconds(25))
-                .header("Authorization", "Bearer " + apiKey.trim())
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(new JSONObject()
-                        .put("model", model.trim())
-                        .put("messages", messages)
-                        .put("max_completion_tokens", 500)
-                        .toString()))
-                .build();
+        // What we send to the AI: the model name, the conversation, and a length limit
+        JSONObject question = new JSONObject();
+        question.put("model", model);
+        question.put("messages", messages);
+        // The length limit has a different name depending on the service
+        if (url.equals(OPENAI_CHAT)) {
+            question.put("max_completion_tokens", 500); 
+        } else {
+            question.put("max_tokens", 500);          
+        }
+
+        HttpRequest.Builder builder;
+        try {
+            builder = HttpRequest.newBuilder(URI.create(url));
+        } catch (IllegalArgumentException e) {
+            log("AI_CHAT_URL is not a valid web address");
+            JsonUtil.error(resp, 503, "The wellness assistant is unavailable right now.");
+            return;
+        }
+        builder.timeout(Duration.ofSeconds(60)); 
+        builder.header("Content-Type", "application/json");
+        if (apiKey != null) {
+            builder.header("Authorization", "Bearer " + apiKey); 
+        }
+        HttpRequest request = builder.POST(HttpRequest.BodyPublishers.ofString(question.toString())).build();
 
         String reply;
         try {
@@ -77,6 +102,19 @@ public class ChatServlet extends ApiServlet {
             return;
         }
         JsonUtil.send(resp, 200, new JSONObject().put("reply", reply));
+    }
+
+    // Reads a setting. If it's empty, tries the old name (if there is one).
+    // Gives back null when neither is set.
+    private static String setting(String name, String oldName) {
+        String value = System.getenv(name);
+        if ((value == null || value.isBlank()) && oldName != null) {
+            value = System.getenv(oldName);
+        }
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        return value.trim();
     }
 
     private JSONArray conversation(JSONObject body) {
