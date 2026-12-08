@@ -45,7 +45,8 @@ export default function WellnessChat() {
           <div className="chat-messages" aria-live="polite">
             {messages.length === 0 && (
               <div className="chat-welcome">
-                <h2>How can I help today?</h2>
+                <h2>Meet the Wellness Assistant</h2>
+                  <p>I’m an AI assistant powered by OpenAI. I provide general wellness information for Smart Employee Academy.</p>
                 <p>You can ask about symptoms, wellness habits or ways to find support at work.</p>
               </div>
             )}

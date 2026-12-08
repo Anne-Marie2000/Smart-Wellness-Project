@@ -3,6 +3,9 @@ import Navbar from '../components/Navbar';
 import { apiRequest, getRole } from '../api';
 
 export default function Surveys() {
+  const today = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'America/Edmonton', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(new Date());
   const role = getRole();
   const canCreate = role === 'smart_wellness_admin';
   const canAnswer = role === 'employee' || role === 'leader';
@@ -10,6 +13,8 @@ export default function Surveys() {
   const [selected, setSelected] = useState(null);
   const [answers, setAnswers] = useState({});
   const [title, setTitle] = useState('');
+  const [opensOn, setOpensOn] = useState('');
+  const [closesOn, setClosesOn] = useState('');
   const [companyId, setCompanyId] = useState('');
   // each question has its text and its type: 'rating' (1-5) or 'text' (a written comment)
   const [questions, setQuestions] = useState([{ text: '', type: 'rating' }]);
@@ -84,9 +89,12 @@ export default function Surveys() {
       await apiRequest('POST', '/api/surveys', {
         // "all" sends the survey to every company; otherwise it is one company's id
         title: title.trim(), company_id: companyId === 'all' ? 'all' : Number(companyId), is_anonymous: true,
+        opens_on: opensOn || null, closes_on: closesOn || null,
         questions: cleanQuestions.map(q => ({ question_text: q.text.trim(), question_type: q.type }))
       });
       setTitle('');
+      setOpensOn('');
+      setClosesOn('');
       setCompanyId('');
       setQuestions([{ text: '', type: 'rating' }]);
       setSuccess(companyId === 'all' ? 'Survey sent to every company.' : 'Survey created.');
@@ -132,7 +140,19 @@ export default function Surveys() {
             <article className="education-card" key={survey.id}>
               <span>Workplace Survey</span>
               <h2>{survey.title}</h2>
-              {canAnswer && <button className="survey-button" onClick={() => openSurvey(survey.id)}>Take Survey</button>}
+                {(survey.opens_on || survey.closes_on) && (
+                  <p className="muted-text">
+                    {survey.opens_on && <span>Opens {survey.opens_on}. </span>}
+                    {survey.closes_on && <span>Closes {survey.closes_on} (Mountain Time).</span>}
+                  </p>
+                )}
+              {canAnswer && (
+                  <button className="survey-button" onClick={() => openSurvey(survey.id)}
+                    disabled={Boolean((survey.opens_on && today < survey.opens_on) || (survey.closes_on && today > survey.closes_on))}>
+                    {survey.opens_on && today < survey.opens_on ? 'Not yet open'
+                      : survey.closes_on && today > survey.closes_on ? 'Closed' : 'Take Survey'}
+                  </button>
+                )}
               {!canAnswer && <button className="survey-button" onClick={() => showResults(survey.id)}>View Results</button>}
             </article>
           ))}
@@ -196,6 +216,22 @@ export default function Surveys() {
         {canCreate && (
           <form className="wellness-form" onSubmit={createSurvey}>
             <h2>Create a Survey</h2>
+            <p className="muted-text" id="survey-date-help">
+              Dates use Mountain Time. Surveys accept answers through the end of the closing date.
+              Leave either date blank for no limit on that side.
+            </p>
+            <div className="wellness-form-grid">
+              <div className="wellness-field">
+                <label htmlFor="survey-opens">Opening date</label>
+                <input id="survey-opens" type="date" value={opensOn} max={closesOn || undefined}
+                  onChange={e => setOpensOn(e.target.value)} aria-describedby="survey-date-help" />
+              </div>
+              <div className="wellness-field">
+                <label htmlFor="survey-closes">Closing date</label>
+                <input id="survey-closes" type="date" value={closesOn} min={opensOn || undefined}
+                  onChange={e => setClosesOn(e.target.value)} aria-describedby="survey-date-help" />
+              </div>
+            </div>
             <div className="wellness-form-grid">
               <div className="wellness-field">
                 <label htmlFor="survey-title">Survey Title</label>

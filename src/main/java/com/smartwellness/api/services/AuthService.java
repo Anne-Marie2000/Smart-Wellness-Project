@@ -88,6 +88,10 @@ public class AuthService {
     public JSONObject registerCompany(String companyName, String industry, String companySize, int employeeCount,
             String fullName, String jobTitle, String email, String phone, String password)
             throws SQLException, AuthException {
+        companyName = companyName.strip();
+        if (companyName.isEmpty()) {
+            throw new AuthException("Enter a company name.");
+        }
         Connection conn = db.getConnection();
 
         // make sure this email isn't already taken

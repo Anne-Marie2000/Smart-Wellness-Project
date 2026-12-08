@@ -1,11 +1,12 @@
 
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { apiRequest, getRole, signOut } from "../api";
 import { dashboardFor } from "../roles";
 
 function Navbar() {
   const navigate = useNavigate();
+  const location = useLocation();
   const role = getRole(); // null if nobody is signed in
   const [userName, setUserName] = useState("");
 
@@ -32,42 +33,38 @@ function Navbar() {
           <img src="/smart-wellness-logo.png" alt="Smart Wellness Canada" />
         </Link>
 
-        {role ? (
-          <nav className="nav-links">
-            <Link to={dashboardFor(role)}>Dashboard</Link>
+        {role && (
+          <nav className="nav-links" aria-label="Main navigation">
+            <NavLink to={dashboardFor(role)}>Dashboard</NavLink>
             {role === "company_admin" && (
-              <Link to="/employee-management">Employees</Link>
+              <NavLink to="/employee-management">Employees</NavLink>
             )}
-            <Link to="/wellness-events">Events</Link>
+            <NavLink to="/wellness-events">Events</NavLink>
             {role !== "smart_wellness_admin" && (
-              <Link to="/accommodations-benefits">Benefits</Link>
+              <NavLink to="/accommodations-benefits">Benefits</NavLink>
             )}
-            <Link to="/education-materials">Education</Link>
-            <Link to="/surveys">Surveys</Link>
-            <Link to="/contact">Contact</Link>
-          </nav>
-        ) : (
-          <nav className="nav-links">
-            <Link to="/">Home</Link>
+            <NavLink to="/education-materials">Education</NavLink>
+            <NavLink to="/surveys">Surveys</NavLink>
+            <NavLink to="/contact">Contact</NavLink>
           </nav>
         )}
 
         {role && (
-          <details className="mobile-menu">
+          <details key={location.pathname} className="mobile-menu">
             <summary>Menu</summary>
 
             <nav>
-              <Link to={dashboardFor(role)}>Dashboard</Link>
+              <NavLink to={dashboardFor(role)}>Dashboard</NavLink>
               {role === "company_admin" && (
-                <Link to="/employee-management">Employees</Link>
+                <NavLink to="/employee-management">Employees</NavLink>
               )}
-              <Link to="/wellness-events">Events</Link>
+              <NavLink to="/wellness-events">Events</NavLink>
               {role !== "smart_wellness_admin" && (
-                <Link to="/accommodations-benefits">Benefits</Link>
+                <NavLink to="/accommodations-benefits">Benefits</NavLink>
               )}
-              <Link to="/education-materials">Education</Link>
-              <Link to="/surveys">Surveys</Link>
-              <Link to="/contact">Contact</Link>
+              <NavLink to="/education-materials">Education</NavLink>
+              <NavLink to="/surveys">Surveys</NavLink>
+              <NavLink to="/contact">Contact</NavLink>
             </nav>
           </details>
         )}
@@ -76,7 +73,7 @@ function Navbar() {
           {role ? (
             <>
               {/* the signed-in person's real name */}
-              <span className="nav-user">Hi, {userName}</span>
+              {userName && <span className="nav-user">Hi, {userName}</span>}
 
               <button type="button" className="nav-btn" onClick={handleSignOut}>
                 Sign Out
@@ -84,6 +81,7 @@ function Navbar() {
             </>
           ) : (
             <>
+              <NavLink to="/" end className="nav-home">Home</NavLink>
               <Link to="/sign-in" className="nav-btn">
                 Sign In
               </Link>

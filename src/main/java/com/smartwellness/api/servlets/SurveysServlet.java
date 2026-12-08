@@ -101,6 +101,11 @@ public class SurveysServlet extends ApiServlet {
         JSONObject body = JsonUtil.readBody(req);
 
         String title = JsonUtil.str(body, "title");
+        java.time.LocalDate opensOn = readSurveyDate(body, "opens_on");
+        java.time.LocalDate closesOn = readSurveyDate(body, "closes_on");
+        if (opensOn != null && closesOn != null && closesOn.isBefore(opensOn)) {
+            throw new IllegalArgumentException("The closing date must be on or after the opening date.");
+        }
         if (title == null || title.isEmpty()) {
             throw new IllegalArgumentException("title is required");
         }
@@ -141,7 +146,7 @@ public class SurveysServlet extends ApiServlet {
         // Make one copy of the survey for each company
         boolean isAnonymous = body.optBoolean("is_anonymous", true);
         for (int companyId : companyIds) {
-            AppContext.surveys().createSurvey(title, companyId, auth.userId, isAnonymous, questions);
+            AppContext.surveys().createSurvey(title, companyId, auth.userId, isAnonymous, questions, opensOn, closesOn);
         }
         JsonUtil.send(resp, 201, new JSONObject().put("companies", companyIds.size()));
     }
@@ -169,12 +174,27 @@ public class SurveysServlet extends ApiServlet {
         }
 
         // Saved anonymously: the answers are never linked to this user
+        AppContext.surveys().checkOpenForResponses(surveyId);
         AppContext.surveys().submitSurvey(surveyId, auth.userId, answers);
         JsonUtil.send(resp, 201, new JSONObject().put("message", "Thank you! Your answers were saved anonymously."));
     }
 
     // Stops people from opening another company's survey.
     // Smart Wellness Admins look after every company, so they are allowed.
+    private static java.time.LocalDate readSurveyDate(JSONObject body, String field) {
+        String value = body.optString(field, "").trim();
+        if (value.isEmpty()) return null;
+        try {
+            java.time.LocalDate date = java.time.LocalDate.parse(value);
+            if (date.getYear() < 1000 || date.getYear() > 9999) {
+                throw new IllegalArgumentException("Enter a valid survey date.");
+            }
+            return date;
+        } catch (java.time.format.DateTimeParseException e) {
+            throw new IllegalArgumentException("Use YYYY-MM-DD for survey dates.");
+        }
+    }
+
     private void checkSameCompany(RequestAuth auth, int surveyId) throws Exception {
         int surveyCompany = AppContext.surveys().getCompanyOfSurvey(surveyId);
         if (!auth.role.equals("smart_wellness_admin") && surveyCompany != auth.companyId) {

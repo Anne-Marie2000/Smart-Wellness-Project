@@ -159,17 +159,24 @@ h1,
 }
 
 .already-account {
-  width: 320px;
-  margin: 55px auto 0;
-  padding: 18px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  margin: 24px 0 0;
   text-align: center;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
-.already-account p {
-  margin-bottom: 5px;
+.already-account a {
+  display: inline-block;
+  margin-inline-start: 0.25rem;
+  padding-block: 0.25rem;
+  color: var(--red);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.already-account a:hover {
+  color: #842d35;
 }
 
 .setup-intro,
@@ -628,8 +635,7 @@ h1,
     font-size: 32px;
   }
 
-  .sign-in-card,
-  .already-account {
+  .sign-in-card {
     width: 100%;
   }
 
@@ -1219,8 +1225,377 @@ button.nav-btn {
   .mobile-menu {
     display: block;
   }
+}
+/* Shared surfaces and keyboard navigation */
+:root {
+  --red: #a63b42;
+  --surface-shadow: 0 12px 30px rgb(41 37 35 / 7%);
+}
 
-  .navbar-public .nav-links {
-    display: flex;
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+
+.navbar,
+.dashboard-nav {
+  box-shadow: 0 3px 16px rgb(41 37 35 / 5%);
+}
+
+.account-card,
+.dashboard-card,
+.stat-card,
+.sign-in-card,
+.account-created-card {
+  border-radius: 16px;
+  box-shadow: var(--surface-shadow);
+  min-width: 0;
+}
+
+.create-account-page {
+  background: radial-gradient(ellipse at 50% 0%, #fffaf4, var(--cream) 70%);
+}
+
+.create-heading {
+  font-size: clamp(2.15rem, 4vw, 3.5rem);
+  line-height: 1.08;
+  max-width: 28ch;
+  text-wrap: balance;
+}
+
+.account-card {
+  border-top: 3px solid var(--red);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.account-card a {
+  align-self: center;
+  border-radius: 8px;
+  background: var(--red);
+  color: var(--white);
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  text-decoration: none;
+}
+
+.account-card a:hover {
+  background: #842d35;
+  color: var(--white);
+}
+
+.analytics-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.analytics-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics-table :is(th, td) {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.analytics-table th {
+  background: var(--cream);
+}
+
+@media (max-width: 760px) {
+  .account-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
+
+  .account-card {
+    min-height: 0;
+    gap: 1rem;
+  }
+}
+
+.navbar-public .nav-actions {
+  gap: clamp(0.5rem, 2vw, 1.25rem);
+}
+
+.nav-home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-home:hover,
+.nav-home[aria-current="page"] {
+  color: var(--red);
+  background: var(--light-red);
+}
+
+/* Keep setup, sign-in, and dashboard forms visually consistent. */
+.account-setup-page,
+.sign-in-page {
+  background: radial-gradient(ellipse at 50% 0%, #fffaf4, var(--cream) 72%);
+}
+
+.setup-card,
+.wellness-form {
+  border-radius: 16px;
+  box-shadow: var(--surface-shadow);
+}
+
+.setup-card,
+.sign-in-card,
+.wellness-form {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+:where(.setup-form, .sign-in-card, .wellness-form) :is(
+  input:not([type="checkbox"], [type="radio"], [type="file"]),
+  select,
+  textarea
+) {
+  min-height: 44px;
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.wellness-form textarea {
+  resize: vertical;
+}
+
+.dashboard-heading,
+.employee-heading {
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+:is(.dashboard-heading, .employee-heading) h1 {
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .navbar-public .nav-container {
+    height: auto;
+    min-height: 72px;
+    padding: 8px 16px;
+  }
+
+  .navbar-public .nav-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .navbar-public .nav-actions .nav-btn:last-child {
+    display: inline-flex;
+  }
+
+  .navbar-public .nav-actions :is(.nav-btn, .nav-home) {
+    padding-inline: 0.45rem;
+  }
+}
+
+/* Public entry pages share a centered content column and clear next actions. */
+.academy-entry {
+  max-width: 1120px;
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.academy-intro {
+  margin: 0 auto clamp(1.75rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.academy-intro .create-heading {
+  max-width: none;
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(2.5rem, 6vw, 4.6rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.academy-intro p {
+  margin: 0.85rem auto 0;
+  max-width: 40ch;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.academy-entry .account-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+}
+
+.academy-entry .account-card {
+  min-height: 0;
+  text-align: left;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.academy-entry .account-card h2 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.academy-entry .account-card p {
+  margin: 0 0 0.65rem;
+  color: var(--muted);
+}
+
+.academy-entry .account-card a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-self: stretch;
+  min-height: 44px;
+  font-size: 0.875rem;
+}
+
+.sign-in-container,
+.account-setup-container,
+.contact-layout {
+  padding-top: clamp(2rem, 5vw, 3.75rem);
+}
+
+.sign-in-container {
+  max-width: 560px;
+}
+
+.sign-in-container > :is(h1, p),
+.account-setup-container > :is(h1, p) {
+  text-align: center;
+}
+
+.sign-in-card {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.account-setup-container {
+  max-width: 840px;
+}
+
+.account-setup-container .setup-card {
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.navbar-public .nav-actions .nav-btn:last-child {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.navbar-public .nav-actions .nav-btn:last-child:hover {
+  background: var(--light-red);
+  color: var(--red);
+}
+
+/* Shared layout for dashboards and wellness tools. */
+.dashboard-container {
+  --page-gutter: clamp(1rem, 4vw, 2rem);
+  padding-inline: var(--page-gutter);
+  padding-top: clamp(1.75rem, 4vw, 3.25rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.dashboard-container :is(.dashboard-card, .stat-card, .wellness-form) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-heading h1,
+.employee-heading h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-wrap: balance;
+}
+
+.dashboard-heading > p:not(.page-title),
+.employee-heading > p:not(.page-title) {
+  max-width: 68ch;
+  line-height: 1.6;
+}
+
+.dashboard-container :is(.dashboard-grid, .leader-top-grid, .employee-top-grid, .company-stats) > * {
+  min-width: 0;
+}
+
+.dashboard-container :is(.material-actions, .wellness-form-buttons, .employee-form-buttons) {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.dashboard-container :is(.material-actions, .wellness-form-buttons, .employee-form-buttons) button {
+  min-height: 44px;
+}
+
+.dashboard-container :is(.employee-table, .analytics-table) :is(th, td) {
+  vertical-align: top;
+}
+
+.nav-links a[aria-current="page"],
+.mobile-menu a[aria-current="page"] {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.mobile-menu summary:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+
+@media (max-width: 1050px) {
+  .navbar:not(.navbar-public) .nav-links {
+    display: none;
+  }
+
+  .navbar:not(.navbar-public) .mobile-menu {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar:not(.navbar-public) .nav-actions > .nav-btn:last-child {
+    display: inline-flex;
+  }
+
+  .dashboard-container :is(.dashboard-grid, .leader-top-grid, .employee-top-grid, .company-stats, .wellness-form-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-container .chat-messages {
+    min-height: 14rem;
+    padding: 1rem;
+  }
+
+  .dashboard-container .chat-form {
+    padding: 1rem;
+  }
+
+  .dashboard-container .chat-message {
+    max-width: 95%;
+  }
+
+  .dashboard-container .chat-input-row {
+    flex-direction: column;
+  }
+}
+
+.survey-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }

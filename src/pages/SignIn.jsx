@@ -125,7 +125,7 @@ function SignIn() {
                 <Link to="/forgot-smart-id">Forgot Smart ID?</Link>
               </div>
 
-              {error && <p className="form-error">{error}</p>}
+              {error && <p className="form-error" role="alert">{error}</p>}
 
               <button type="submit" className="sign-in-button" disabled={submitting}>
                 {submitting ? "SIGNING IN..." : "SIGN IN"}
@@ -151,7 +151,7 @@ function SignIn() {
                 />
               </label>
 
-              {error && <p className="form-error">{error}</p>}
+              {error && <p className="form-error" role="alert">{error}</p>}
 
               <button type="submit" className="sign-in-button" disabled={submitting}>
                 {submitting ? "CHECKING..." : "VERIFY CODE"}

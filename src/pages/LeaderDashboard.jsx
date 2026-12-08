@@ -29,7 +29,7 @@ function LeaderDashboard() {
       <Navbar />
 
       <main className="dashboard-container">
-        {error && <p className="form-error">{error}</p>}
+        {error && <p className="form-error" role="alert">{error}</p>}
         <section className="dashboard-heading">
           <h1>Welcome back, {firstName}.</h1>
           <p>{profile ? profile.company_name : ""} · Leader dashboard</p>

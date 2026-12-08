@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Navbar from '../components/Navbar';
 import { apiRequest, getRole } from '../api';
 
-const emptyForm = { title: '', category: '', body: '', audience: 'all', companyId: '' };
+const emptyForm = { title: '', category: '', body: '', mediaUrl: '', mediaType: 'pdf', audience: 'all', companyId: '' };
 
 export default function EducationMaterials() {
   const role = getRole();
@@ -39,7 +39,7 @@ export default function EducationMaterials() {
   function editMaterial(material) {
     setEditingId(material.id);
     setForm({ title: material.title || '', category: material.category || '',
-      body: material.body || '', audience: material.audience || 'all', companyId: material.company_id || '' });
+      body: material.body || '', mediaUrl: material.media_url || '', mediaType: material.media_type || 'pdf', audience: material.audience || 'all', companyId: material.company_id || '' });
     document.getElementById('material-form')?.scrollIntoView({ behavior: 'smooth' });
   }
 
@@ -53,7 +53,7 @@ export default function EducationMaterials() {
     setSaving(true);
     setError('');
     const details = { title: form.title.trim(), category: form.category.trim(),
-      body: form.body.trim(), audience: form.audience };
+      body: form.body.trim(), media_url: form.mediaUrl.trim(), media_type: form.mediaUrl.trim() ? form.mediaType : '', audience: form.audience };
     if (form.companyId) details.company_id = Number(form.companyId);
     try {
       if (editingId === null) await apiRequest('POST', '/api/resources', details);
@@ -123,6 +123,11 @@ export default function EducationMaterials() {
             <article className="education-card" key={material.id}>
               <span>{material.category || 'Wellness'} {isAdmin && `· ${material.audience}`}</span>
               <h2>{material.title}</h2>
+              {material.media_url && (
+                <a className="email-button" href={material.media_url} target="_blank" rel="noopener noreferrer">
+                  {material.media_type === 'video' ? 'Watch video' : 'Open PDF'} (opens in a new tab)
+                </a>
+              )}
               <details><summary>Read guide</summary><p className="material-body">{material.body}</p></details>
               {isAdmin && (
                 <div className="material-actions">
@@ -163,7 +168,19 @@ export default function EducationMaterials() {
                 </div>
               )}
               <div className="wellness-field wellness-full">
-                <label htmlFor="material-body">Guide Content</label>
+                <label htmlFor="material-media-type">Attachment type</label>
+              <select id="material-media-type" value={form.mediaType}
+                onChange={e => setForm({ ...form, mediaType: e.target.value })}>
+                <option value="pdf">PDF</option>
+                <option value="video">Video</option>
+              </select>
+              <label htmlFor="material-media-url">Hosted PDF or video link (optional)</label>
+              <input id="material-media-url" type="url" value={form.mediaUrl}
+                onChange={e => setForm({ ...form, mediaUrl: e.target.value })} aria-describedby="material-media-help" />
+              <p className="muted-text" id="material-media-help">
+                Use an HTTPS link with access permissions that match the intended audience.
+              </p>
+              <label htmlFor="material-body">Guide content or attachment description</label>
                 <textarea id="material-body" rows="7" value={form.body} required
                   onChange={e => setForm({ ...form, body: e.target.value })} />
               </div>

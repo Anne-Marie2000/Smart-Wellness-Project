@@ -139,7 +139,7 @@ export default function WellnessEvents() {
           </div>
         )}
 
-        {error && <p className="form-error">{error}</p>}
+        {error && <p className="form-error" role="alert">{error}</p>}
         {loading && <p>Loading events...</p>}
         {!loading && events.length === 0 && <p>There are no wellness events yet.</p>}
 

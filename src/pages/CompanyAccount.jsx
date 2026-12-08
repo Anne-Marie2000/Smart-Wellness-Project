@@ -176,7 +176,7 @@ function CompanyAccount() {
 
               <div className="setup-form">
                 {/* the error message, only shown if there is one */}
-                {error && <p className="form-error">{error}</p>}
+                {error && <p className="form-error" role="alert">{error}</p>}
 
                 <label>
                   Password (at least 8 characters)
