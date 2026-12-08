@@ -7,6 +7,10 @@ import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
 import org.eclipse.jetty.ee10.servlet.ServletHolder;
 import org.eclipse.jetty.server.Server;
 
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+
 // connects to MySQL (Database also creates any missing tables)
 //creates the services
 //connects each servlet to its web address
@@ -52,6 +56,7 @@ public class Main {
 
         context.addServlet(new ServletHolder(new ContactServlet()), "/api/contact");
         context.addServlet(new ServletHolder(new ChatServlet()), "/api/chat");
+        context.addServlet(new ServletHolder(new SmartIdsServlet()), "/api/smart-ids/*");
 
         // ---- start ----
         int port = Integer.parseInt(env("PORT", "8080"));
@@ -59,6 +64,18 @@ public class Main {
         server.setHandler(context);
         server.start();
         System.out.println("Smart Wellness is running at http://localhost:" + port);
+
+        // Smart ID expiry emails: check 1 minute after the server starts, then once a day.
+        // The check emails the client about companies whose Smart IDs expire within 30 days.
+        ScheduledExecutorService dailyCheck = Executors.newSingleThreadScheduledExecutor();
+        dailyCheck.scheduleAtFixedRate(() -> {
+            try {
+                AppContext.smartIdExpiry().sendExpiryNotices();
+            } catch (Exception e) {
+                System.out.println("Smart ID expiry check failed: " + e.getMessage());
+            }
+        }, 1, 24 * 60, TimeUnit.MINUTES);
+
         // keeps running until you press the red stop button in Eclipse Console
         server.join(); 
     }
