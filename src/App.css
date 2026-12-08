@@ -1613,3 +1613,62 @@ button.nav-btn {
   font-weight: 600;
   text-underline-offset: 0.2em;
 }
+
+.resource-links {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.resource-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.resource-links a:hover {
+  border-color: var(--red);
+  background: var(--light-red);
+}
+
+.resource-links small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.resource-links a > :last-child {
+  color: var(--red);
+  font-size: 1.25rem;
+}
+
+.wallet-page {
+  max-width: 52rem;
+}
+
+.wallet-membership {
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  margin-bottom: 1.25rem;
+  border-radius: 16px;
+  background: linear-gradient(140deg, #671f30, #a63b42);
+  color: white;
+  box-shadow: var(--surface-shadow);
+}
+
+.wallet-membership h2 {
+  margin: 0.65rem 0 0.35rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.wallet-membership p {
+  margin: 0;
+}

@@ -36,6 +36,7 @@ function Navbar() {
         {role && (
           <nav className="nav-links" aria-label="Main navigation">
             <NavLink to={dashboardFor(role)}>Dashboard</NavLink>
+            {role === 'employee' && <NavLink to="/wallet">Wallet</NavLink>}
             {role === "company_admin" && (
               <NavLink to="/employee-management">Employees</NavLink>
             )}
@@ -55,6 +56,7 @@ function Navbar() {
 
             <nav>
               <NavLink to={dashboardFor(role)}>Dashboard</NavLink>
+            {role === 'employee' && <NavLink to="/wallet">Wallet</NavLink>}
               {role === "company_admin" && (
                 <NavLink to="/employee-management">Employees</NavLink>
               )}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import UpcomingEvents from "../components/UpcomingEvents";
 import { apiRequest } from "../api";
@@ -45,9 +45,9 @@ function EmployeeDashboard() {
         <section className="employee-top-grid">
           <div className="dashboard-card wallet-card">
             <p className="card-label">WORKPLACE SUPPORT</p>
-            <h2>Your Benefits</h2>
-            <p>Find the accommodations and benefits available through your employer.</p>
-            <button className="text-button" onClick={() => navigate("/accommodations-benefits")}>View Benefits →</button>
+            <h2>Your Wallet</h2>
+            <p>Find your account details and the support available through your employer.</p>
+            <button className="text-button" onClick={() => navigate("/wallet")}>Open Wallet →</button>
           </div>
 
           <div className="dashboard-card recommended-card">
@@ -96,31 +96,15 @@ function EmployeeDashboard() {
             <button className="text-button" onClick={() => navigate("/surveys")}>Start Survey →</button>
           </div>
 
-          <div className="dashboard-card resources-card">
-            <p className="card-label">LEARN &amp; EXPLORE</p>
-            <h2>Resources Library</h2>
-
-            <div className="resources-grid">
-              <div>
-                <h3>Menopause &amp; Midlife</h3>
-                <p>Articles, guides, and educational resources.</p>
-                <button onClick={() => navigate("/education-materials")}>Explore →</button>
-              </div>
-
-              <div>
-                <h3>Accommodations &amp; Benefits</h3>
-                <p>Support and benefits at your workplace.</p>
-                <button onClick={() => navigate("/accommodations-benefits")}>Explore →</button>
-              </div>
-
-              <div>
-                <h3>Wellness Events</h3>
-                <p>Workshops and sessions you can join.</p>
-                <button onClick={() => navigate("/wellness-events")}>Explore →</button>
-              </div>
-            </div>
-          </div>
-        </section>
+          <section className="dashboard-card resources-card" aria-labelledby="employee-resources">
+              <h2 id="employee-resources">Resources library</h2>
+              <ul className="resource-links">
+                <li><Link to="/education-materials"><span><strong>Education materials</strong><small>Guides, videos, and PDFs from your wellness team</small></span><span aria-hidden="true">→</span></Link></li>
+                <li><Link to="/accommodations-benefits"><span><strong>Workplace benefits</strong><small>See the support available through your employer</small></span><span aria-hidden="true">→</span></Link></li>
+                <li><Link to="/wellness-events"><span><strong>Wellness events</strong><small>Find workshops and upcoming sessions</small></span><span aria-hidden="true">→</span></Link></li>
+              </ul>
+            </section>
+          </section>
       </main>
     </div>
   );
