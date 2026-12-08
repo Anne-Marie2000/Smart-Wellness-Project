@@ -101,7 +101,31 @@ public class ChatServlet extends ApiServlet {
             JsonUtil.error(resp, 502, "The wellness assistant returned an empty reply. Please try again.");
             return;
         }
-        JsonUtil.send(resp, 200, new JSONObject().put("reply", reply));
+        JsonUtil.send(resp, 200, new JSONObject().put("reply", plainText(reply)));
+    }
+
+    // Turns the AI's answer into plain text, in case it still uses Markdown:
+    // removes **bold**, # headings and table lines, and turns table rows into simple lines.
+    private static String plainText(String reply) {
+        StringBuilder clean = new StringBuilder();
+        for (String line : reply.split("\n")) {
+            String text = line.trim();
+
+            // skip table divider lines like |-----|-----|
+            if (text.matches("^\\|?[\\s:|-]*-{3,}[\\s:|-]*$")) {
+                continue;
+            }
+            // a table row "| a | b | c |" becomes "a - b - c"
+            if (text.startsWith("|") && text.endsWith("|") && text.length() > 1) {
+                text = text.substring(1, text.length() - 1).trim().replaceAll("\\s*\\|\\s*", " - ");
+            }
+            text = text.replaceAll("^#+\\s*", "");          // # headings
+            text = text.replace("**", "").replace("__", "");  // bold
+            text = text.replaceAll("^[*-]\\s+", "• ");        // bullet points
+
+            clean.append(text).append("\n");
+        }
+        return clean.toString().trim();
     }
 
     // Reads a setting. If it's empty, tries the old name (if there is one).
@@ -126,7 +150,9 @@ public class ChatServlet extends ApiServlet {
         JSONArray messages = new JSONArray().put(new JSONObject().put("role", "system")
                 .put("content", "Provide concise, general information about menopause, midlife health, and "
                         + "workplace wellness. Do not diagnose or give personalized medical advice. "
-                        + "For personal medical concerns, encourage the user to speak with a healthcare professional."));
+                        + "For personal medical concerns, encourage the user to speak with a healthcare professional. "
+                        + "Write in plain text only: no Markdown, no asterisks, no tables and no headings. "
+                        + "Use short paragraphs, or simple numbered lines for a list. Keep answers under 150 words."));
         JSONArray history = body.optJSONArray("history");
         if (history != null) {
             for (int i = Math.max(0, history.length() - MAX_HISTORY_MESSAGES); i < history.length(); i++) {
