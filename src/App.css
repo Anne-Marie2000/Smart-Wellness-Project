@@ -1886,3 +1886,74 @@ button.nav-btn {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Company overview */
+.company-dashboard {
+  --company-line: #e2d9cf;
+  --company-paper: #fffdf9;
+  --company-muted: #6f625c;
+}
+
+.company-dashboard .dashboard-heading {
+  margin-bottom: 1.6rem;
+}
+
+.company-dashboard .dashboard-heading h1 {
+  margin: 0 0 0.35rem;
+  letter-spacing: -0.025em;
+}
+
+.company-dashboard .dashboard-heading p {
+  margin: 0;
+  color: var(--company-muted);
+}
+
+.company-dashboard .team-shortcuts a,
+.company-dashboard .dashboard-card {
+  background: var(--company-paper);
+  border-color: var(--company-line);
+  box-shadow: none;
+}
+
+.company-dashboard .team-shortcuts a:hover {
+  border-color: var(--red);
+  background: var(--light-red);
+}
+
+.company-dashboard .company-stats {
+  overflow: hidden;
+  gap: 1px;
+  background: var(--company-line);
+  border: 1px solid var(--company-line);
+  border-radius: 14px;
+}
+
+.company-dashboard .company-stats .stat-card {
+  background: var(--company-paper);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: clamp(0.9rem, 2vw, 1.35rem);
+}
+
+.company-dashboard .stat-card h2 {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.company-dashboard .event-stat strong {
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.company-dashboard .dashboard-card h2 {
+  margin-top: 0.25rem;
+}
+
+.company-dashboard .card-label {
+  color: var(--company-muted);
+  letter-spacing: 0.065em;
+  font-weight: 400;
+}
