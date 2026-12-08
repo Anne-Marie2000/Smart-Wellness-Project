@@ -1338,3 +1338,66 @@ button.nav-btn {
   color: var(--red);
   background: var(--light-red);
 }
+
+/* Keep setup, sign-in, and dashboard forms visually consistent. */
+.account-setup-page,
+.sign-in-page {
+  background: radial-gradient(ellipse at 50% 0%, #fffaf4, var(--cream) 72%);
+}
+
+.setup-card,
+.wellness-form {
+  border-radius: 16px;
+  box-shadow: var(--surface-shadow);
+}
+
+.setup-card,
+.sign-in-card,
+.wellness-form {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+:where(.setup-form, .sign-in-card, .wellness-form) :is(
+  input:not([type="checkbox"], [type="radio"], [type="file"]),
+  select,
+  textarea
+) {
+  min-height: 44px;
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.wellness-form textarea {
+  resize: vertical;
+}
+
+.dashboard-heading,
+.employee-heading {
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+:is(.dashboard-heading, .employee-heading) h1 {
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .navbar-public .nav-container {
+    height: auto;
+    min-height: 72px;
+    padding: 8px 16px;
+  }
+
+  .navbar-public .nav-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .navbar-public .nav-actions .nav-btn:last-child {
+    display: inline-flex;
+  }
+
+  .navbar-public .nav-actions :is(.nav-btn, .nav-home) {
+    padding-inline: 0.45rem;
+  }
+}
