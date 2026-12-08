@@ -1841,7 +1841,10 @@ button.nav-btn {
 }
 
 .company-dashboard .roi-download:disabled {
-  opacity: 0.55;
+  opacity: 1;
+  background: #eee7df;
+  border: 1px solid #c9bcb1;
+  color: #564644;
   cursor: not-allowed;
 }
 
