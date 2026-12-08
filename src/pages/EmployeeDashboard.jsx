@@ -61,7 +61,13 @@ function EmployeeDashboard() {
               <div className="recommendation" key={guide.id}>
                 <h3>{guide.title}</h3>
                 <p>{guide.category}</p>
-                <button onClick={() => navigate("/education-materials")}>Read Article →</button>
+                {guide.media_url ? (
+                      <a className="text-button" href={guide.media_url} target="_blank" rel="noopener noreferrer">
+                        {guide.media_type === 'video' ? 'Watch video' : 'Open PDF'} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <button onClick={() => navigate("/education-materials")}>Read guide →</button>
+                    )}
               </div>
             ))}
           </div>
