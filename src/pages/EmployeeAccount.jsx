@@ -77,7 +77,7 @@ function EmployeeAccount() {
               </div>
 
               <div className="setup-form">
-                {error && <p className="form-error">{error}</p>}
+                {error && <p className="form-error" role="alert">{error}</p>}
 
                 <label>
                   Full Name
@@ -113,7 +113,7 @@ function EmployeeAccount() {
               </div>
 
               <div className="setup-form">
-                {error && <p className="form-error">{error}</p>}
+                {error && <p className="form-error" role="alert">{error}</p>}
 
                 <label>
                   Password (at least 8 characters)

@@ -1503,3 +1503,94 @@ button.nav-btn {
   background: var(--light-red);
   color: var(--red);
 }
+
+/* Shared layout for dashboards and wellness tools. */
+.dashboard-container {
+  --page-gutter: clamp(1rem, 4vw, 2rem);
+  padding-inline: var(--page-gutter);
+  padding-top: clamp(1.75rem, 4vw, 3.25rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.dashboard-container :is(.dashboard-card, .stat-card, .wellness-form) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-heading h1,
+.employee-heading h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-wrap: balance;
+}
+
+.dashboard-heading > p:not(.page-title),
+.employee-heading > p:not(.page-title) {
+  max-width: 68ch;
+  line-height: 1.6;
+}
+
+.dashboard-container :is(.dashboard-grid, .leader-top-grid, .employee-top-grid, .company-stats) > * {
+  min-width: 0;
+}
+
+.dashboard-container :is(.material-actions, .wellness-form-buttons, .employee-form-buttons) {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.dashboard-container :is(.material-actions, .wellness-form-buttons, .employee-form-buttons) button {
+  min-height: 44px;
+}
+
+.dashboard-container :is(.employee-table, .analytics-table) :is(th, td) {
+  vertical-align: top;
+}
+
+.nav-links a[aria-current="page"],
+.mobile-menu a[aria-current="page"] {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.mobile-menu summary:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+
+@media (max-width: 1050px) {
+  .navbar:not(.navbar-public) .nav-links {
+    display: none;
+  }
+
+  .navbar:not(.navbar-public) .mobile-menu {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar:not(.navbar-public) .nav-actions > .nav-btn:last-child {
+    display: inline-flex;
+  }
+
+  .dashboard-container :is(.dashboard-grid, .leader-top-grid, .employee-top-grid, .company-stats, .wellness-form-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-container .chat-messages {
+    min-height: 14rem;
+    padding: 1rem;
+  }
+
+  .dashboard-container .chat-form {
+    padding: 1rem;
+  }
+
+  .dashboard-container .chat-message {
+    max-width: 95%;
+  }
+
+  .dashboard-container .chat-input-row {
+    flex-direction: column;
+  }
+}

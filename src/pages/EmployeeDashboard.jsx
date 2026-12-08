@@ -28,7 +28,7 @@ function EmployeeDashboard() {
       <Navbar />
 
       <main className="dashboard-container employee-dashboard">
-        {error && <p className="form-error">{error}</p>}
+        {error && <p className="form-error" role="alert">{error}</p>}
         <section className="employee-heading">
           <p className="card-label">YOUR WELLNESS</p>
 

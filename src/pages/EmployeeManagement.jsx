@@ -141,7 +141,7 @@ export default function EmployeeManagement() {
           <p>View and manage employees in your organization.</p>
         </div>
 
-        {error && <p className="form-error">{error}</p>}
+        {error && <p className="form-error" role="alert">{error}</p>}
 
         <div className="employee-tools">
           <input
@@ -163,7 +163,7 @@ export default function EmployeeManagement() {
           </select>
         </div>
 
-        <div className="employee-table-wrap">
+        <div className="employee-table-wrap" role="region" aria-label="Employee directory" tabIndex={0}>
           <table className="employee-table">
             <thead>
               <tr>

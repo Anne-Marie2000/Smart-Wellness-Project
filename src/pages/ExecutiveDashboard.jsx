@@ -54,7 +54,7 @@ export default function ExecutiveDashboard() {
           <p>Overview of workplace wellness performance.</p>
         </div>
 
-        {error && <p className="form-error">{error}</p>}
+        {error && <p className="form-error" role="alert">{error}</p>}
 
         {retention && productivity && (
           <>

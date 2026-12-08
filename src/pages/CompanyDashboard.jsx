@@ -187,7 +187,7 @@ function CompanyDashboard() {
       <Navbar />
 
       <main className="dashboard-container">
-        {error && <p className="form-error">{error}</p>}
+        {error && <p className="form-error" role="alert">{error}</p>}
         <section className="dashboard-heading">
           <h1>Welcome, {firstName}.</h1>
           <p>{companyName} · Wellness program overview</p>

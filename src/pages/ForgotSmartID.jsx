@@ -57,7 +57,7 @@ function ForgotSmartId() {
               <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
             </label>
 
-            {error && <p className="form-error">{error}</p>}
+            {error && <p className="form-error" role="alert">{error}</p>}
 
             {smartId && (
               <p className="new-code">

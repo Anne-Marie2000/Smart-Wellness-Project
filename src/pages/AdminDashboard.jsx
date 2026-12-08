@@ -38,7 +38,7 @@ export default function AdminDashboard() {
           <p>How each organization is using Smart Wellness.</p>
         </div>
 
-        {error && <p className="form-error">{error}</p>}
+        {error && <p className="form-error" role="alert">{error}</p>}
 
         <section className="company-stats">
           <div className="stat-card">
