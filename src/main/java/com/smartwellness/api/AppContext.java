@@ -21,6 +21,7 @@ public class AppContext {
     private static UsageService usage;
     private static TwoFactorService twoFactor;
     private static ContactService contact;
+    private static SmartIdExpiryService smartIdExpiry;   // Smart ID expiry dates and emails
 
     public static void init(Database database, AuthService authService) {
         db = database;
@@ -35,6 +36,7 @@ public class AppContext {
         usage = new UsageService(database);
         twoFactor = new TwoFactorService(database);
         contact = new ContactService(database);
+        smartIdExpiry = new SmartIdExpiryService(database);
     }
 
     public static Database db() { return db; }
@@ -49,4 +51,5 @@ public class AppContext {
     public static UsageService usage() { return usage; }
     public static TwoFactorService twoFactor() { return twoFactor; }
     public static ContactService contact() { return contact; }
+    public static SmartIdExpiryService smartIdExpiry() { return smartIdExpiry; }
 }
