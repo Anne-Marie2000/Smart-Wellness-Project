@@ -27,19 +27,22 @@ public class SurveyService {
 
     // questions is a list of [questionText, questionType] pairs
     public int createSurvey(String title, int companyId, int createdBy, boolean isAnonymous,
-            List<String[]> questions) throws SQLException {
+            List<String[]> questions, java.time.LocalDate opensOn,
+                            java.time.LocalDate closesOn) throws SQLException {
         Connection conn = db.getConnection();
         conn.setAutoCommit(false); // do both inserts together or not at all
 
         try {
             int surveyId;
             try (PreparedStatement ps = conn.prepareStatement(
-                    "INSERT INTO surveys (title, company_id, created_by, is_anonymous) VALUES (?, ?, ?, ?)",
+                    "INSERT INTO surveys (title, company_id, created_by, is_anonymous, opens_on, closes_on) VALUES (?, ?, ?, ?, ?, ?)",
                     Statement.RETURN_GENERATED_KEYS)) {
                 ps.setString(1, title);
                 ps.setInt(2, companyId);
                 ps.setInt(3, createdBy);
                 ps.setBoolean(4, isAnonymous);
+                ps.setObject(5, opensOn, java.sql.Types.DATE);
+                ps.setObject(6, closesOn, java.sql.Types.DATE);
                 ps.executeUpdate();
 
                 ResultSet keys = ps.getGeneratedKeys();
@@ -152,7 +155,8 @@ public class SurveyService {
 
     // All surveys for one company, newest first
     public JSONArray listSurveysForCompany(int companyId) throws SQLException {
-        String sql = "SELECT id, title, company_id, created_at FROM surveys "
+        String sql = "SELECT id, title, company_id, created_at, CAST(opens_on AS CHAR) AS opens_on, "
+                + "CAST(closes_on AS CHAR) AS closes_on FROM surveys "
                 + "WHERE company_id = ? ORDER BY created_at DESC";
         try (PreparedStatement ps = db.getConnection().prepareStatement(sql)) {
             ps.setInt(1, companyId);
@@ -174,13 +178,33 @@ public class SurveyService {
 
     // Every survey on the platform (for the Smart Wellness Admin, who has no company)
     public JSONArray listAllSurveys() throws SQLException {
-        String sql = "SELECT id, title, company_id, created_at FROM surveys ORDER BY created_at DESC";
+        String sql = "SELECT id, title, company_id, created_at, CAST(opens_on AS CHAR) AS opens_on, "
+                + "CAST(closes_on AS CHAR) AS closes_on FROM surveys ORDER BY created_at DESC";
         try (PreparedStatement ps = db.getConnection().prepareStatement(sql)) {
             return JsonUtil.toArray(ps.executeQuery());
         }
     }
 
     // Which company a survey belongs to. Throws "not found" if the survey doesn't exist.
+    public void checkOpenForResponses(int surveyId) throws SQLException {
+        java.time.LocalDate today = java.time.LocalDate.now(java.time.ZoneId.of("America/Edmonton"));
+        try (PreparedStatement ps = db.getConnection().prepareStatement(
+                "SELECT opens_on, closes_on FROM surveys WHERE id = ?")) {
+            ps.setInt(1, surveyId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) throw new IllegalArgumentException("Survey not found.");
+                java.time.LocalDate opensOn = rs.getObject("opens_on", java.time.LocalDate.class);
+                java.time.LocalDate closesOn = rs.getObject("closes_on", java.time.LocalDate.class);
+                if (opensOn != null && today.isBefore(opensOn)) {
+                    throw new IllegalArgumentException("This survey opens on " + opensOn + ".");
+                }
+                if (closesOn != null && today.isAfter(closesOn)) {
+                    throw new IllegalArgumentException("This survey is closed.");
+                }
+            }
+        }
+    }
+
     public int getCompanyOfSurvey(int surveyId) throws SQLException {
         try (PreparedStatement ps = db.getConnection().prepareStatement(
                 "SELECT company_id FROM surveys WHERE id = ?")) {

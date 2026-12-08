@@ -319,6 +319,8 @@ public class Database {
     // ---------------------------------------------------------------
     private void setUpSmartIdExpiry() throws SQLException {
         // Remembers whether the client has already been emailed about this Smart ID
+        addColumnIfMissing("surveys", "opens_on", "DATE NULL");
+        addColumnIfMissing("surveys", "closes_on", "DATE NULL");
         addColumnIfMissing("smart_ids", "expiry_notice_sent", "TINYINT(1) NOT NULL DEFAULT 0");
 
         Statement statement = connection.createStatement();
