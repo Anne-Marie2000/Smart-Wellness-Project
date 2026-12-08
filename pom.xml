@@ -73,6 +73,14 @@
             <version>20240303</version>
         </dependency>
 
+        <!-- NEW: Sends emails (the Smart ID expiry notices to the client).
+             Used in: EmailSender.java -->
+        <dependency>
+            <groupId>org.eclipse.angus</groupId>
+            <artifactId>angus-mail</artifactId>
+            <version>2.0.3</version>
+        </dependency>
+
         <!--lets Jetty print its startup messages in the console
              (the red "INFO" lines). Not used by our own code.-->
         <dependency>
