@@ -3,6 +3,14 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { apiRequest, saveToken } from "../api";
 
+function employeeSizeBracket(count) {
+  if (count <= 50) return '1 - 50 employees';
+  if (count <= 100) return '51 - 100 employees';
+  if (count <= 250) return '101 - 250 employees';
+  if (count <= 500) return '251 - 500 employees';
+  return '501+ employees';
+}
+
 // Create Company Account - saves the company AND its administrator in MySQL.
 //   POST /api/auth/register-company
 // The person signing up becomes the Company Administrator and is signed in.
@@ -18,7 +26,6 @@ function CompanyAccount() {
   // Step 1 boxes
   const [companyName, setCompanyName] = useState("");
   const [industry, setIndustry] = useState("");
-  const [companySize, setCompanySize] = useState("");
   const [employeeCount, setEmployeeCount] = useState("");
 
   // Step 2 boxes
@@ -60,7 +67,7 @@ function CompanyAccount() {
       const data = await apiRequest("POST", "/api/auth/register-company", {
         company_name: companyName,
         industry: industry,
-        company_size: companySize,
+        company_size: employeeSizeBracket(Number(employeeCount)),
         employee_count: Number(employeeCount), // "40" -> 40
         full_name: fullName,
         job_title: jobTitle,
@@ -106,20 +113,6 @@ function CompanyAccount() {
                 <label>
                   Industry
                   <input type="text" value={industry} onChange={(e) => setIndustry(e.target.value)} required />
-                </label>
-
-                <label>
-                  Company Size
-                  <select value={companySize} onChange={(e) => setCompanySize(e.target.value)} required>
-                    <option value="" disabled>
-                      Select company size
-                    </option>
-                    <option>1 - 50 employees</option>
-                    <option>51 - 100 employees</option>
-                    <option>101 - 250 employees</option>
-                    <option>251 - 500 employees</option>
-                    <option>500+ employees</option>
-                  </select>
                 </label>
 
                 <label>

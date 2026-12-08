@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import { apiRequest } from '../api';
 
@@ -59,7 +60,12 @@ export default function WellnessChat() {
             {loading && <p className="chat-typing">Thinking...</p>}
           </div>
 
-          {error && <p className="form-error" role="alert">{error}</p>}
+          {error && (
+              <div className="chat-error">
+                <p className="form-error" role="alert">{error}</p>
+                <Link to="/education-materials">Browse education materials</Link>
+              </div>
+            )}
 
           <form className="chat-form" onSubmit={sendMessage}>
             <label htmlFor="chat-message">Your message</label>

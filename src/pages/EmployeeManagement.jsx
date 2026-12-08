@@ -139,10 +139,10 @@ export default function EmployeeManagement() {
     <main className="dashboard-page">
       <Navbar />
 
-      <div className="dashboard-container">
+      <div className="dashboard-container company-employee-page">
         <div className="dashboard-heading">
-          <h1>Employee Management</h1>
-          <p>View and manage employees in your organization.</p>
+          <h1>Employees</h1>
+          <p>Manage employee accounts and create Smart IDs for your organization.</p>
         </div>
 
         {error && <p className="form-error" role="alert">{error}</p>}
@@ -189,22 +189,24 @@ export default function EmployeeManagement() {
                   <td>{employee.smart_id}</td>
                   <td>{employee.is_active ? 'Active' : 'Inactive'}</td>
                   <td>
+                      <div className="employee-row-actions">
                     <button onClick={() => editEmployee(employee)}>
                       Edit
                     </button>
-                    {' '}
+
                     {employee.smart_id && (
                       <a className="email-button" href={emailLink(employee.email, employee.full_name, employee.smart_id)}>
                         Email Smart ID
                       </a>
                     )}
-                    {' '}
+
                     {employee.is_active && (
-                      <button onClick={() => deactivateEmployee(employee)}>
+                      <button className="employee-remove-access" onClick={() => deactivateEmployee(employee)}>
                         Remove Access
                       </button>
                     )}
-                  </td>
+                      </div>
+                    </td>
                 </tr>
               ))}
             </tbody>
@@ -213,7 +215,8 @@ export default function EmployeeManagement() {
           {!loading && filteredEmployees.length === 0 && <p>No employees found.</p>}
         </div>
 
-        <form className="employee-form" onSubmit={saveEmployee}>
+        <div className="employee-management-forms">
+          <form className="employee-form" onSubmit={saveEmployee}>
             {formError && <p className="form-error" role="alert">{formError}</p>}
           <h2>{editingId !== null ? 'Edit Employee' : 'Add Employee'}</h2>
 
@@ -301,6 +304,7 @@ export default function EmployeeManagement() {
           </ul>
         </div>
       </div>
+        </div>
     </main>
   );
 }

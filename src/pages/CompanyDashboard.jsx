@@ -19,7 +19,6 @@ function escapeHtml(text) {
 // Shows information about this company's wellness program.
 
 function CompanyDashboard() {
-  const [firstName, setFirstName] = useState("");
   const [companyName, setCompanyName] = useState("");
   const [employees, setEmployees] = useState([]);
   const [events, setEvents] = useState([]);
@@ -40,7 +39,6 @@ function CompanyDashboard() {
   useEffect(() => {
     // your name and company
     apiRequest("GET", "/api/auth/me").then(data => {
-      setFirstName(data.full_name.split(" ")[0]); // "Alex Admin" -> "Alex"
       setCompanyName(data.company_name);
     }).catch(err => setError(err.message));
 
@@ -186,31 +184,46 @@ function CompanyDashboard() {
     <div className="dashboard-page">
       <Navbar />
 
-      <main className="dashboard-container">
+      <main className="dashboard-container company-dashboard">
         {error && <p className="form-error" role="alert">{error}</p>}
         <section className="dashboard-heading">
-          <h1>Welcome, {firstName}.</h1>
-          <p>{companyName} · Wellness program overview</p>
+          <h1>Company overview</h1>
+          <p>{companyName}</p>
         </section>
 
-        <section className="company-stats">
+        <nav className="team-shortcuts" aria-label="Company shortcuts">
+            <Link to="/employee-management">
+              <span><strong>Employees</strong><small>Manage accounts and issue Smart IDs</small></span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link to="/surveys">
+              <span><strong>Survey results</strong><small>Review anonymous feedback</small></span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link to="/wellness-events">
+              <span><strong>Wellness events</strong><small>View your organization’s upcoming sessions</small></span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </nav>
+
+          <section className="company-stats">
           <div className="stat-card">
-            <p>EMPLOYEES</p>
+            <p>Employees</p>
             <h2>{employees.length}</h2>
           </div>
 
           <div className="stat-card">
-            <p>ACTIVE</p>
+            <p>Active employees</p>
             <h2>{activeCount}</h2>
           </div>
 
           <div className="stat-card">
-            <p>PARTICIPATION</p>
+            <p>Participation</p>
             <h2>{participation}</h2>
           </div>
 
           <div className="stat-card">
-            <p>EST. SAVINGS</p>
+            <p>Estimated savings</p>
             <h2>{savings}</h2>
           </div>
         </section>
@@ -218,7 +231,7 @@ function CompanyDashboard() {
         <section className="dashboard-grid">
           <div className="dashboard-card adoption-card">
             <p className="card-label">ENGAGEMENT</p>
-            <h2>People Who Joined Each Event</h2>
+            <h2>Event attendance</h2>
             <EventChart />
           </div>
 
@@ -230,35 +243,11 @@ function CompanyDashboard() {
               <strong>{signUps}</strong>
               <span>sign-ups</span>
             </div>
-
-            <div className="event-stat">
-              <strong>{events.length}</strong>
-              <span>events in total</span>
             </div>
-
-            <div className="event-stat">
-              <strong>{upcomingCount}</strong>
-              <span>upcoming events</span>
-            </div>
-          </div>
-
-          <div className="dashboard-card">
-            <p className="card-label">SURVEYS</p>
-            <h2>Survey Completion</h2>
-            <p className="muted-text">Review anonymous feedback from your company's wellness surveys.</p>
-            <Link to="/surveys" className="text-button">View Surveys →</Link>
-          </div>
-
-          <div className="dashboard-card">
-            <p className="card-label">TEAM</p>
-            <h2>Manage Employees</h2>
-            <p className="muted-text">Add, edit or deactivate employee accounts.</p>
-            <Link to="/employee-management" className="text-button">Go to Employees →</Link>
-          </div>
-        </section>
+          </section>
 
         {/* Sprint 3: anonymous ROI and engagement report (story #20) */}
-        <section className="dashboard-card" style={{ marginTop: "24px" }}>
+        <section className="dashboard-card company-section">
           <p className="card-label">REPORT</p>
           <h2>ROI and Engagement Report</h2>
           <p className="muted-text">Totals only. No individual employee can be identified.</p>
@@ -287,19 +276,19 @@ function CompanyDashboard() {
           )}
 
           <div className="report-buttons">
-            <button type="button" className="roi-download" onClick={downloadPdf}>
+            <button type="button" className="roi-download" onClick={downloadPdf} disabled={!report}>
               Download PDF
             </button>
-            <button type="button" className="roi-download" onClick={downloadCsv}>
+            <button type="button" className="roi-download" onClick={downloadCsv} disabled={!report}>
               Download CSV (opens in Excel)
             </button>
           </div>
         </section>
 
         {/* Sprint 3: two-factor sign-in setting (story #1) */}
-        <section className="dashboard-card" style={{ marginTop: "24px" }}>
+        <section className="dashboard-card company-section">
           <p className="card-label">SECURITY</p>
-          <h2>Two-Factor Sign-In</h2>
+          <h2>Two-factor sign-in</h2>
           <p className="muted-text">
             When this is on, everyone in your company needs a 6-digit code as well as their password to sign in.
           </p>
@@ -310,14 +299,7 @@ function CompanyDashboard() {
           </button>
         </section>
 
-        <section className="dashboard-card" style={{ marginTop: "24px" }}>
-          <p className="card-label">WELLNESS EVENTS</p>
-          <h2>Wellness Events</h2>
-          <p className="muted-text">See your organization's wellness events.</p>
-          <Link to="/wellness-events" className="back-site">
-            View Events →
-          </Link>
-        </section>
+
       </main>
     </div>
   );

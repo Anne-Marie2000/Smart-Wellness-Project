@@ -20,6 +20,7 @@ import SignIn from './pages/SignIn';
 import CompanyDashboard from './pages/CompanyDashboard';
 import LeaderDashboard from './pages/LeaderDashboard';
 import EmployeeDashboard from './pages/EmployeeDashboard';
+import EmployeeWallet from './pages/EmployeeWallet';
 import AdminDashboard from './pages/AdminDashboard';
 
 export default function App() {
@@ -62,7 +63,10 @@ export default function App() {
         <Route path="/leader-dashboard" element={
           <RequireRole roles={['leader']}><LeaderDashboard /></RequireRole>
         } />
-        <Route path="/employee-dashboard" element={
+        <Route path="/wallet" element={
+            <RequireRole roles={['employee']}><EmployeeWallet /></RequireRole>
+          } />
+          <Route path="/employee-dashboard" element={
           <RequireRole roles={['employee']}><EmployeeDashboard /></RequireRole>
         } />
         {/* Sprint 3: system analytics for the Smart Wellness Admin (story #14) */}
