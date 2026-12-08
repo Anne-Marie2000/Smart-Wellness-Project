@@ -1401,3 +1401,105 @@ button.nav-btn {
     padding-inline: 0.45rem;
   }
 }
+
+/* Public entry pages share a centered content column and clear next actions. */
+.academy-entry {
+  max-width: 1120px;
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.academy-intro {
+  margin: 0 auto clamp(1.75rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.academy-intro .create-heading {
+  max-width: none;
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(2.5rem, 6vw, 4.6rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.academy-intro p {
+  margin: 0.85rem auto 0;
+  max-width: 40ch;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.academy-entry .account-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+}
+
+.academy-entry .account-card {
+  min-height: 0;
+  text-align: left;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.academy-entry .account-card h2 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.academy-entry .account-card p {
+  margin: 0 0 0.65rem;
+  color: var(--muted);
+}
+
+.academy-entry .account-card a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-self: stretch;
+  min-height: 44px;
+  font-size: 0.875rem;
+}
+
+.sign-in-container,
+.account-setup-container,
+.contact-layout {
+  padding-top: clamp(2rem, 5vw, 3.75rem);
+}
+
+.sign-in-container {
+  max-width: 560px;
+}
+
+.sign-in-container > :is(h1, p),
+.account-setup-container > :is(h1, p) {
+  text-align: center;
+}
+
+.sign-in-card {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.account-setup-container {
+  max-width: 840px;
+}
+
+.account-setup-container .setup-card {
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.navbar-public .nav-actions .nav-btn:last-child {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.navbar-public .nav-actions .nav-btn:last-child:hover {
+  background: var(--light-red);
+  color: var(--red);
+}
