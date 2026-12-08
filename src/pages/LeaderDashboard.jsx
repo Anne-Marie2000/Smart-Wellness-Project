@@ -35,7 +35,7 @@ function LeaderDashboard() {
           <p>{profile ? profile.company_name : ""} · Leader dashboard</p>
         </section>
 
-        <nav className="leader-shortcuts" aria-label="Leader shortcuts">
+        <nav className="team-shortcuts" aria-label="Leader shortcuts">
             <Link to="/surveys">
               <span><strong>Surveys</strong><small>Open your team’s wellness check-ins</small></span>
               <span aria-hidden="true">→</span>

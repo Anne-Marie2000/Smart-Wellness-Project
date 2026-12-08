@@ -1712,14 +1712,14 @@ button.nav-btn {
   line-height: 1.5;
 }
 
-.leader-shortcuts {
+.team-shortcuts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.85rem;
   margin-bottom: 1.1rem;
 }
 
-.leader-shortcuts a {
+.team-shortcuts a {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1734,7 +1734,7 @@ button.nav-btn {
   text-decoration: none;
 }
 
-.leader-shortcuts a:hover {
+.team-shortcuts a:hover {
   background: var(--light-red);
   border-color: var(--red);
 }
@@ -1744,25 +1744,142 @@ button.nav-btn {
   font-weight: 400;
 }
 
-.leader-shortcuts strong,
+.team-shortcuts strong,
 .leader-dashboard .resource-links strong {
   font-weight: 500;
 }
 
-.leader-shortcuts small {
+.team-shortcuts small {
   display: block;
   margin-top: 0.25rem;
   color: var(--muted);
   line-height: 1.4;
 }
 
-.leader-shortcuts a > :last-child {
+.team-shortcuts a > :last-child {
   color: var(--red);
   font-size: 1.25rem;
 }
 
 @media (max-width: 760px) {
-  .leader-shortcuts {
+  .team-shortcuts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.company-dashboard .dashboard-heading h1,
+.company-dashboard .dashboard-card h2,
+.company-employee-page .dashboard-heading h1,
+.company-employee-page .employee-form h2 {
+  font-weight: 400;
+}
+
+.company-dashboard .company-section {
+  margin-top: 1.25rem;
+}
+
+.company-dashboard .company-stats {
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.company-dashboard .stat-card p {
+  color: var(--muted);
+  font-size: 0.875rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.company-dashboard .stat-card h2 {
+  margin-bottom: 0;
+  color: var(--text);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.company-dashboard .report-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.company-employee-page .employee-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.company-employee-page .employee-tools input {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.company-employee-page .employee-tools :is(input, select) {
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+.company-employee-page .employee-table-wrap,
+.company-employee-page .employee-form {
+  border-radius: 14px;
+  box-shadow: var(--surface-shadow);
+}
+
+@media (max-width: 420px) {
+  .company-dashboard .company-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .company-dashboard .stat-card {
+    padding: 0.85rem;
+  }
+}
+
+.company-dashboard .stat-card h2 {
+  font-family: Inter, sans-serif;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+}
+
+.company-dashboard .roi-download:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.employee-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.employee-row-actions :is(button, a) {
+  min-height: 36px;
+  padding: 0.45rem 0.65rem;
+  white-space: nowrap;
+}
+
+.employee-row-actions .employee-remove-access {
+  background: transparent;
+  color: var(--red);
+  border: 1px solid var(--border);
+}
+
+.employee-management-forms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+
+.employee-management-forms .employee-form {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .employee-management-forms {
     grid-template-columns: minmax(0, 1fr);
   }
 }
