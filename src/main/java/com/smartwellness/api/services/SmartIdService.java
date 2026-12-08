@@ -40,20 +40,27 @@ public class SmartIdService {
         }
         
         String code = generateCode();
-        Timestamp expiresAt = expiresInDays != null
-                ? Timestamp.valueOf(LocalDateTime.now().plusDays(expiresInDays))
-                : null;
 
+        // No number of days given: leave expires_at out, so the database
+        // sets the normal expiry date (12 months from today).
+        if (expiresInDays == null) {
+            String sql = "INSERT INTO smart_ids (code, company_id, intended_role) VALUES (?, ?, ?)";
+            try (PreparedStatement ps = db.getConnection().prepareStatement(sql)) {
+                ps.setString(1, code);
+                ps.setInt(2, companyId);
+                ps.setString(3, intendedRole);
+                ps.executeUpdate();
+            }
+            return code;
+        }
+
+        Timestamp expiresAt = Timestamp.valueOf(LocalDateTime.now().plusDays(expiresInDays));
         String sql = "INSERT INTO smart_ids (code, company_id, intended_role, expires_at) VALUES (?, ?, ?, ?)";
         try (PreparedStatement ps = db.getConnection().prepareStatement(sql)) {
             ps.setString(1, code);
             ps.setInt(2, companyId);
             ps.setString(3, intendedRole);
-            if (expiresAt != null) {
-                ps.setTimestamp(4, expiresAt);
-            } else {
-                ps.setNull(4, Types.TIMESTAMP);
-            }
+            ps.setTimestamp(4, expiresAt);
             ps.executeUpdate();
         }
         return code;
